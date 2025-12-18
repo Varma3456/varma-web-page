@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varma Golf Club - Home</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        /* Modified CSS from your provided stylesheet */
+        :root {
+            --white-color: #ffffff;
+            --primary-color: #81B29A;
+            --secondary-color: #3D405B;
+            --section-bg-color: #F4F1DE;
+            --custom-btn-bg-color: #F2CC8F;
+            --custom-btn-bg-hover-color: #E07A5F;
+            --dark-color: #000000;
+            --p-color: #717275;
+            --link-hover-color: #F2CC8F;
+            --body-font-family: 'DM Sans', sans-serif;
+            --h1-font-size: 42px;
+            --h2-font-size: 36px;
+            --border-radius-large: 100px;
+            --border-radius-medium: 20px;
+            --font-weight-bold: 700;
+            --font-weight-medium: 500;
+        }
+
+        body { 
+            background-color: var(--white-color);
+            font-family: var(--body-font-family); 
+        }
+
+        /* Hero Slider - 3 Slides */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            min-height: 670px;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-slide::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(39, 48, 83, 0.7) 0%, rgba(39, 48, 83, 0.9) 100%);
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            color: var(--white-color);
+        }
+
+        /* Slide Backgrounds */
+        #slide1 { background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1920'); }
+        #slide2 { background-image: url('https://images.unsplash.com/photo-1600439515640-066daee3d8be?w=1920'); }
+        #slide3 { background-image: url('https://images.unsplash.com/photo-1579952363873-27d3bfad9c6b?w=1920'); }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(61, 64, 91, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand-text { 
+            color: var(--white-color) !important;
+            font-weight: var(--font-weight-bold);
+            font-size: 24px;
+        }
+
+        .navbar-brand-text small {
+            display: block;
+            font-size: 10px;
+            font-weight: 400;
+            color: var(--primary-color);
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--white-color) !important;
+            font-weight: var(--font-weight-medium);
+            padding: 10px 20px !important;
+            margin: 0 5px;
+            border-radius: var(--border-radius-large);
+            transition: all 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            background: var(--primary-color);
+            color: var(--white-color) !important;
+        }
+
+        /* Custom Buttons */
+        .custom-btn {
+            background: var(--custom-btn-bg-color);
+            border: none;
+            border-radius: var(--border-radius-large);
+            color: var(--white-color);
+            font-weight: var(--font-weight-bold);
+            padding: 15px 35px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .custom-btn:hover {
+            background: var(--custom-btn-bg-hover-color);
+            color: var(--white-color);
+            transform: translateY(-2px);
+        }
+
+        /* Slider Controls */
+        .slider-control {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .slider-dot.active {
+            background: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        /* Events Section */
+        .section-padding { padding: 100px 0; }
+        .events-card {
+            border: none;
+            border-radius: var(--border-radius-medium);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .events-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        .custom-block-date-wrap {
+            background: var(--primary-color);
+            color: var(--white-color);
+            padding: 25px;
+            text-align: center;
+        }
+
+        /* Login Offcanvas */
+        .offcanvas {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+        }
+
+        .login-form .form-control {
+            border-radius: var(--border-radius-large);
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.95);
+            padding: 15px 20px;
+            font-size: 16px;
+        }
+
+        .login-form .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(129, 178, 154, 0.25);
+        }
+
+        /* Footer */
+        .site-footer {
+            background: var(--secondary-color);
+            color: var(--white-color);
+            padding: 60px 0 30px;
+            position: relative;
+        }
+
+        .site-footer svg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .section-padding { padding: 60px 0; }
+            .hero-section { height: 70vh; min-height: 500px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation [file:1][file:2] -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <span class="navbar-brand-text">Varma<small>Golf Club</small></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#loginOffcanvas">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+                <li class="nav-item"><a class="nav-link" href="#membership">Membership</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                <li class="nav-item"><a class="nav-link custom-btn ms-2" href="#" data-bs-toggle="offcanvas" data-bs-target="#loginOffcanvas">Login</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Slider - 3 Slides -->
+<section class="hero-section">
+    <!-- Slide 1: Welcome -->
+    <div id="slide1" class="hero-slide active">
+        <div class="slide-content">
+            <div class="container">
+                <div class="row justify-content-center text-center">
+                    <div class="col-lg-8">
+                        <h1 class="display-3 fw-bold mb-4">Welcome to Varma Golf Club</h1>
+                        <p class="lead fs-4 mb-5">World-class golfing experience with premium facilities and exclusive member benefits</p>
+                        <div>
+                            <a href="#events" class="btn custom-btn btn-lg me-3">Explore Events</a>
+                            <a href="#" class="btn btn-outline-light btn-lg px-4 py-3" data-bs-toggle="offcanvas" data-bs-target="#loginOffcanvas">Member Login</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Events -->
+    <div id="slide2" class="hero-slide">
+        <div class="slide-content">
+            <div class="container">
+                <div class="row justify-content-center text-center">
+                    <div class="col-lg-8">
+                        <h1 class="display-3 fw-bold mb-4">Upcoming Tournaments</h1>
+                        <p class="lead fs-4 mb-5">Join our exciting golf tournaments and competitions with professional players</p>
+                        <div>
+                            <a href="#events" class="btn custom-btn btn-lg me-3">View Events</a>
+                            <a href="#" class="btn btn-outline-light btn-lg px-4 py-3">Buy Tickets</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Membership -->
+    <div id="slide3" class="hero-slide">
+        <div class="slide-content">
+            <div class="container">
+                <div class="row justify-content-center text-center">
+                    <div class="col-lg-8">
+                        <h1 class="display-3 fw-bold mb-4">Premium Membership</h1>
+                        <p class="lead fs-4 mb-5">Exclusive access to championship courses, pro networking, and luxury facilities</p>
+                        <div>
+                            <a href="#membership" class="btn custom-btn btn-lg me-3">View Plans</a>
+                            <a href="#" class="btn btn-outline-light btn-lg px-4 py-3" data-bs-toggle="offcanvas" data-bs-target="#loginOffcanvas">Join Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slider Dots -->
+    <div class="slider-control">
+        <span class="slider-dot active" onclick="currentSlide(1)"></span>
+        <span class="slider-dot" onclick="currentSlide(2)"></span>
+        <span class="slider-dot" onclick="currentSlide(3)"></span>
+    </div>
+</section>
+
+<!-- Login Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="loginOffcanvas">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title text-white">Member Login</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <form class="login-form">
+            <div class="mb-4">
+                <label class="form-label fw-bold text-white mb-3">Membership Number</label>
+                <input type="text" class="form-control" placeholder="11002560" required>
+            </div>
+            <div class="mb-4">
+                <label class="form-label fw-bold text-white mb-3">Password</label>
+                <input type="password" class="form-control" placeholder="Enter your password" required>
+            </div>
+            <div class="mb-4 form-check">
+                <input type="checkbox" class="form-check-input" id="rememberMe">
+                <label class="form-check-label text-white" for="rememberMe">Remember me</label>
+            </div>
+            <button type="submit" class="btn custom-btn w-100 mb-3">Login</button>
+            <div class="text-center">
+                <a href="#" class="text-white text-decoration-none">Forgot Password?</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Events Section [file:1] -->
+<section id="events" class="section-padding bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-4 fw-bold mb-4">Latest Events</h2>
+                <p class="lead text-muted">Discover our upcoming tournaments and activities</p>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card events-card h-100">
+                    <div class="custom-block-date-wrap">
+                        <h3 class="mb-0">18</h3>
+                        <strong>Feb 2026</strong>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500" class="card-img-top" alt="Tournament">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Single Tournament</h5>
+                        <p class="card-text">Professional golf competition for individual players</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-geo-alt text-primary me-2"></i>National Center, NYC</li>
+                            <li><strong class="text-primary">$150</strong></li>
+                        </ul>
+                        <a href="#" class="btn custom-btn w-100 mt-3">Buy Ticket</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Add more event cards as needed -->
+        </div>
+    </div>
+</section>
+
+<!-- Footer [file:1][file:2] -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <h5 class="navbar-brand-text mb-4">Varma<small class="d-block fs-6 fw-normal">Golf Club</small></h5>
+                <p>Mon-Fri: 6:00 AM - 6:00 PM<br>Sat-Sun: 6:30 AM - 8:30 PM</p>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <h5 class="mb-4">Contact</h5>
+                <p class="mb-2"><i class="bi bi-telephone me-2"></i>010-020-0340</p>
+                <p><i class="bi bi-envelope me-2"></i>info@varmagolf.com</p>
+            </div>
+            <div class="col-lg-4 col-md-12">
+                <h5 class="mb-4">Follow Us</h5>
+                <div>
+                    <a href="#" class="text-white me-3 fs-4"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white me-3 fs-4"><i class="bi bi-twitter"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="bi bi-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr class="my-4">
+        <p class="text-center mb-0">&copy; 2025 Varma Golf Club. All rights reserved. Design by TemplateMo [file:1][file:2]</p>
+    </div>
+    <!-- Wave SVG -->
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path fill="#81B29A" d="M0,32L48,42.7C96,53,192,75,288,80C384,85,480,75,576,64C672,53,768,43,864,45.3C960,48,1056,64,1152,74.7C1248,85,1344,91,1392,93.3L1440,96L1440,80L1392,80C1344,80,1248,80,1152,80C1056,80,960,80,864,80C768,80,672,80,576,80C480,80,384,80,288,80C192,80,96,80,48,80L0,80Z"></path>
+    </svg>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let currentSlideIndex = 1;
+    const slides = ['slide1', 'slide2', 'slide3'];
+    const dots = document.querySelectorAll('.slider-dot');
+
+    // Auto slide every 5 seconds
+    setInterval(nextSlide, 5000);
+
+    function showSlide(n) {
+        document.querySelector(`#${slides[currentSlideIndex-1]}`).classList.remove('active');
+        dots[currentSlideIndex-1].classList.remove('active');
+        
+        currentSlideIndex = n;
+        document.querySelector(`#${slides[currentSlideIndex-1]}`).classList.add('active');
+        dots[currentSlideIndex-1].classList.add('active');
+    }
+
+    function nextSlide() {
+        currentSlideIndex = currentSlideIndex >= 3 ? 1 : currentSlideIndex + 1;
+        showSlide(currentSlideIndex);
+    }
+
+    function currentSlide(n) {
+        showSlide(n);
+    }
+
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 100) {
+            navbar.style.background = 'rgba(61, 64, 91, 0.98)';
+        } else {
+            navbar.style.background = 'rgba(61, 64, 91, 0.95)';
+        }
+    });
+</script>
+
+</body>
+</html>
